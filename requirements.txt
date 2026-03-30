@@ -4,3 +4,4 @@ onnxruntime==1.24.3
 python-multipart==0.0.6
 librosa==0.10.0  # or whatever audio lib you use
 numpy==1.26.0
+uvicorn==0.24.0
