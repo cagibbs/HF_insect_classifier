@@ -17,7 +17,13 @@ app.add_middleware(
 )
 
 # Load model once
-session = ort.InferenceSession("insect_classifier.onnx")
+# Load model once
+try:
+    session = ort.InferenceSession("insect_classifier.onnx")
+except Exception as e:
+    print(f"WARNING: Could not load ONNX model: {e}")
+    print("The /predict endpoint will fail until the model is available")
+    session = None
 
 def preprocess_audio(audio_bytes):
     """
@@ -75,6 +81,9 @@ async def health():
 
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
+    if session is None:
+        return {"error": "Model not loaded", "prediction": None, "confidence": None}
+    
     try:
         audio_bytes = await file.read()
         
