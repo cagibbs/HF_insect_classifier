@@ -65,6 +65,14 @@ def preprocess_audio(audio_bytes):
     except Exception as e:
         raise ValueError(f"Error preprocessing audio: {str(e)}")
 
+@app.get("/test")
+async def test():
+    return {"message": "API is working"}
+
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
+
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
     try:
@@ -83,14 +91,6 @@ async def predict(file: UploadFile = File(...)):
     except Exception as e:
         return {"error": str(e), "prediction": None, "confidence": None}
 
-@app.get("/health")
-async def health():
-    return {"status": "ok"}
-
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8080)
-
-@app.get("/test")
-async def test():
-    return {"message": "API is working"}
