@@ -26,8 +26,3 @@ async def debug():
         "python_version": sys.version,
         "fastapi_working": True
     }
-```
-
-Push this and try:
-```
-https://insectclassifier-production.up.railway.app/debug
