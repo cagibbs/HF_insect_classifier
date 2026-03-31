@@ -1,28 +1,24 @@
 from fastapi import FastAPI
-import traceback
 import sys
+
+print("=" * 50, file=sys.stderr)
+print("MAIN.PY LOADED SUCCESSFULLY", file=sys.stderr)
+print("=" * 50, file=sys.stderr)
+sys.stderr.flush()
 
 app = FastAPI()
 
+print("FASTAPI APP CREATED", file=sys.stderr)
+sys.stderr.flush()
+
 @app.get("/test")
 async def test():
-    try:
-        print("TEST ENDPOINT CALLED", file=sys.stderr)
-        sys.stderr.flush()
-        return {"message": "API is working"}
-    except Exception as e:
-        error_msg = traceback.format_exc()
-        print(f"ERROR: {error_msg}", file=sys.stderr)
-        sys.stderr.flush()
-        return {"error": error_msg}
+    print("TEST ENDPOINT HIT", file=sys.stderr)
+    sys.stderr.flush()
+    return {"message": "API is working"}
 
 @app.get("/health")
 async def health():
+    print("HEALTH ENDPOINT HIT", file=sys.stderr)
+    sys.stderr.flush()
     return {"status": "ok"}
-
-@app.get("/debug")
-async def debug():
-    return {
-        "python_version": sys.version,
-        "fastapi_working": True
-    }
